@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <title>About Us | Kigali Youth Concept</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+     <style>
+          * {
+               box-sizing: border-box
+          }
+
+          body {
+               margin: 0;
+               font-family: 'Poppins', sans-serif;
+               background: #f9fbff;
+               color: #0f172a;
+               opacity: 0;
+               transition: opacity 1s ease
+          }
+
+          body.loaded {
+               opacity: 1
+          }
+
+          a {
+               text-decoration: none;
+               color: inherit
+          }
+
+          header {
+               position: fixed;
+               top: 0;
+               width: 100%;
+               background: #fff;
+               box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+               z-index: 1000
+          }
+
+          .nav {
+               max-width: 1200px;
+               margin: auto;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               padding: 15px
+          }
+
+          .logo {
+               display: flex;
+               align-items: center;
+               gap: 10px;
+               font-weight: 800;
+               font-size: 22px;
+               color: #0ea5e9
+          }
+
+          .logo i {
+               font-size: 26px
+          }
+
+          nav a {
+               margin-left: 20px;
+               font-weight: 600
+          }
+
+          .hamburger {
+               display: none;
+               font-size: 26px;
+               cursor: pointer
+          }
+
+          @media(max-width:768px) {
+               nav {
+                    display: none;
+                    flex-direction: column;
+                    position: absolute;
+                    top: 60px;
+                    right: 20px;
+                    background: #fff;
+                    padding: 15px;
+                    border-radius: 15px;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, .1)
+               }
+
+               nav.show {
+                    display: flex
+               }
+
+               .hamburger {
+                    display: block
+               }
+          }
+
+          section {
+               padding: 100px 20px
+          }
+
+          .container {
+               max-width: 1200px;
+               margin: auto
+          }
+
+          .hero {
+               background: linear-gradient(135deg, #0ea5e9, #22c55e);
+               color: #fff;
+               padding: 160px 20px 120px;
+               text-align: center
+          }
+
+          .hero h1 {
+               font-size: 56px;
+               font-weight: 800
+          }
+
+          .hero p {
+               font-size: 18px;
+               max-width: 800px;
+               margin: 20px auto 0
+          }
+
+          .card {
+               background: #fff;
+               padding: 35px;
+               border-radius: 20px;
+               box-shadow: 0 10px 25px rgba(0, 0, 0, .08)
+          }
+
+          .grid {
+               display: grid;
+               gap: 30px
+          }
+
+          .grid-2 {
+               grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+          }
+
+          .grid-3 {
+               grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
+          }
+
+          h2 {
+               text-align: center;
+               font-size: 42px;
+               font-weight: 700;
+               margin-bottom: 40px
+          }
+
+          h3 {
+               margin-top: 0
+          }
+
+          .icon-title i {
+               color: #0ea5e9;
+               margin-right: 10px
+          }
+
+          .align-list li {
+               margin: 10px 0
+          }
+
+          .align-list i {
+               color: #22c55e;
+               margin-right: 8px
+          }
+
+          .team-card {
+               text-align: center
+          }
+
+          .avatar {
+               width: 140px;
+               height: 140px;
+               border-radius: 50%;
+               margin: 0 auto 15px;
+               background: linear-gradient(135deg, #e2e8f0, #cbd5f5);
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               font-size: 42px;
+               color: #0ea5e9
+          }
+
+          .team-card h4 {
+               margin: 10px 0 5px
+          }
+
+          .team-card p {
+               font-size: 14px;
+               color: #64748b
+          }
+
+          footer {
+               background: #0f172a;
+               color: #fff;
+               padding: 60px 20px
+          }
+
+          footer a {
+               color: #cbd5f5;
+               transition: .2s
+          }
+
+          footer a:hover {
+               color: #22c55e;
+               transform: translateX(4px)
+          }
+     </style>
+</head>
+
+<body>
+     <header>
+          <div class="nav">
+               <div class="logo"><i class=""></i><img src="LOGO.jpg" alt="LOGO" width="100" height="100">KIGALI YOUTH
+                    CONCEPT</div>
+               <nav id="menu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="getinvolved.html">Get Involved</a>
+                    <a href="contact.html">Contact</a>
+               </nav>
+               <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+          </div>
+     </header>
+
+     <section class="hero">
+          <h1>About Kigali Youth Concept</h1>
+          <p>Building skilled, ethical, innovative and environmentally responsible youth for sustainable national and
+               global development.</p>
+     </section>
+
+     <section>
+          <div class="container grid grid-2">
+               <div class="card">
+                    <h3 class="icon-title"><i class="fa-solid fa-book"></i> Background</h3>
+                    <p>
+                         The Center was established in 2024 to respond to the increasing demand for market-relevant skills,
+                         green economy competencies, health awareness, digital transformation, and values-based
+                         leadership.
+                         It bridges the gap between training, ethical mentorship, and access to locally relevant
+                         knowledge.
+                    </p>
+               </div>
+               <div class="card">
+                    <h3 class="icon-title"><i class="fa-solid fa-eye"></i> Vision</h3>
+                    <p>
+                         A skilled, innovative, ethical, healthy, and environmentally responsible society contributing
+                         to sustainable national and global development.
+                    </p>
+                    <h3 class="icon-title"><i class="fa-solid fa-bullseye"></i> Mission</h3>
+                    <p>
+                         To provide inclusive and high-quality training and resources in green skills, entrepreneurship, health,
+                         language, technology, artificial intelligence, and religious mentorship, while publishing
+                         accessible learning resources that support national and global development agendas.
+                    </p>
+               </div>
+          </div>
+     </section>
+
+     <section style="background:#f0f9ff">
+          <div class="container">
+               <h2>National & International Alignment</h2>
+               <div class="grid grid-2">
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-flag"></i> National Alignment (Rwanda)</h3>
+                         <ul class="align-list">
+                              <li><i class="fa-solid fa-check"></i> TVET and workforce development strategies</li>
+                              <li><i class="fa-solid fa-check"></i> Green Growth and Climate Resilience Strategy</li>
+                              <li><i class="fa-solid fa-check"></i> Digital Transformation and ICT policies</li>
+                              <li><i class="fa-solid fa-check"></i> Public Health and Community Development frameworks
+                              </li>
+                              <li><i class="fa-solid fa-check"></i> Youth, entrepreneurship, and employment policies
+                              </li>
+                              <li><i class="fa-solid fa-check"></i> Values, ethics, and social cohesion priorities</li>
+                         </ul>
+                    </div>
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-globe"></i> International Alignment</h3>
+                         <p>The Center contributes to the UN Sustainable Development Goals (SDGs):</p>
+                         <ul class="align-list">
+                              <li><i class="fa-solid fa-check"></i> SDG 4 – Quality Education</li>
+                              <li><i class="fa-solid fa-check"></i> SDG 3 – Good Health and Well-being</li>
+                              <li><i class="fa-solid fa-check"></i> SDG 8 – Decent Work and Economic Growth</li>
+                              <li><i class="fa-solid fa-check"></i> SDG 9 – Industry, Innovation, and Infrastructure
+                              </li>
+                              <li><i class="fa-solid fa-check"></i> SDG 13 – Climate Action</li>
+                         </ul>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <section>
+          <div class="container">
+               <h2>Our Integrated Approach</h2>
+               <div class="grid grid-2">
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-chalkboard-user"></i> Training & Mentorship Unit
+                         </h3>
+                         <p>
+                              Delivering practical, competency-based programs that prepare youth for employment,
+                              entrepreneurship, ethical leadership,  and community impact.
+                         </p>
+                         <p>
+                              Participants gain practical skills to engage in green jobs, sustainable enterprises, and environmental stewardship at community and national levels.
+                              Learners are equipped to create jobs, improve incomes, and contribute to local and national economic development.
+                              This program strengthens effective communication for professional, academic, and community contexts.
+                              Learners become digitally competent, adaptable, and prepared for future-oriented jobs and innovation ecosystems.
+                              Participants develop strong values that support ethical decision-making, peaceful coexistence, and responsible leadership.
+
+                         </p>
+                    </div>
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-book-open"></i> Publishing & Knowledge Resources
+                              Unit</h3>
+                         <p>
+                              Producing educational and professional materials that support evidence-based learning,
+                              innovation, and inclusive growth.
+                         </p>
+                         <p>The Publishing Unit supports training and community learning by producing:
+Training manuals and curricula
+Educational and professional books
+Green skills, entrepreneurship, health, technology, AI, and values-based publications
+Print and digital learning resources
+This unit strengthens local knowledge production and supports lifelong learning.
+</p>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <section style="background:#ecfeff">
+          <div class="container">
+               <h2>Our Team</h2>
+               <div class="grid grid-3">
+                    <div class="card team-card">
+                         <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                         <h4>Thierry MUKESHIMANA</h4>
+                         <strong>Founder & Executive Director</strong>
+                         <p>Develop and supervise training curricula across all program areas
+Ensure programs align with TVET, green economy, health, and digital transformation frameworks
+Coordinate trainers, mentors, and facilitators
+Monitor training implementation and learning outcomes
+Integrate values-based and ethical components into all training programs
+.</p>
+                    </div>
+
+
+                    <div class="card team-card">
+                         <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                         <h4>NDAKIZE Michel</h4>
+                         <strong>MEL Officer</strong>
+                         <p>Develop monitoring and evaluation frameworks
+Track program performance and impact indicators
+Document lessons learned and best practices
+Support reporting to donors and partners
+Strengthen continuous improvement and organizational learning
+</p>
+                    </div>
+
+                    <div class="card team-card">
+                         <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                         <h4>MUKESHIMANA Kevin</h4>
+                         <strong>IT / TECH</strong>
+                         <p>Manages ICT systems, platforms, updates, and technical support.Design and deliver ICT, digital literacy, and AI-related training programs
+Promote responsible and ethical use of technology and AI
+Integrate technology into entrepreneurship, health, and green skills programs
+Support digital tools for training delivery and knowledge sharing
+Track emerging technologies relevant to skills development and innovation
+</p>
+                    </div><br>
+                     
+                         
+                          <a href="http://deyocerwanda.org/#about"><button class="fa-solid fa-check"style="color: hwb(249 4% 7%); text-emphasis:center; background-color:white; font-size: x-large; font-family: Verdana, Geneva, Tahoma, sans-serif; " style="text-align: center;">LEARN MORE</button></a>
+                         
+                    
+               </div>
+          </div>
+     </section>
+
+     <footer>
+          <div class="container grid grid-3">
+               <div>
+                    <h3>Kigali Youth Concept</h3>
+                    <p>Empowering youth through skills, ethics, and innovation.</p>
+                    <p>Gasabo District, Kigali, Rwanda</p>
+                    <p>+250 789 763 167 / +250 739 103 940</p>
+                    <p>kigaliyouthconcept@gmail.com</p>
+               </div>
+
+               <div>
+                    <h3>Our Programs</h3>
+                    <p>
+                         <a href="programs.html">Green Skills</a><br>
+                         <a href="programs.html">Entrepreneurship</a><br>
+                         <a href="programs.html">Health</a><br>
+                         <a href="programs.html">Technology & AI</a><br>
+                         <a href="programs.html">Language & Communication Skills</a><br>
+                         <a href="programs.html">Religious & Values-Based Mentorship</a>
+                    </p>
+               </div>
+
+               <div>
+                    <h3>Quick Links</h3>
+                    <p>
+                         <a href="index.html">Home</a><br>
+                         <a href="about.html">About</a><br>
+                         <a href="programs.html">Programs</a><br>
+                         <a href="getinvolved.html">Get Involved</a><br>
+                         <a href="contact.html">Contact</a>
+                    </p>
+               </div>
+          </div>
+
+          <div style="text-align:center;margin-top:30px;border-top:1px solid #334155;padding-top:15px">
+               © <span id="year"></span> Kigali Youth Concept. All rights reserved.
+          </div>
+     </footer>
+
+     <script>
+          function toggleMenu() { document.getElementById('menu').classList.toggle('show') }
+          document.getElementById('year').textContent = new Date().getFullYear();
+          window.addEventListener('DOMContentLoaded', () => { document.body.classList.add('loaded') });
+     </script>
+</body>
+
+</html>

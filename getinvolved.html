@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <title>Get Involved | KIGALI YOUTH CONCEPT RWANDA</title>
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+     <style>
+          * {
+               box-sizing: border-box
+          }
+
+          body {
+               margin: 0;
+               font-family: 'Poppins', sans-serif;
+               background: #f8fafc;
+               color: #0f172a;
+               opacity: 0;
+               transition: opacity 1s ease
+          }
+
+          body.loaded {
+               opacity: 1
+          }
+
+          a {
+               text-decoration: none;
+               color: inherit
+          }
+
+          header {
+               position: fixed;
+               top: 0;
+               width: 100%;
+               background: #fff;
+               box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+               z-index: 1000
+          }
+
+          .nav {
+               max-width: 1200px;
+               margin: auto;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               padding: 15px
+          }
+
+          .logo {
+               font-size: 22px;
+               font-weight: 800;
+               color: #0ea5e9
+          }
+
+          nav a {
+               margin-left: 20px;
+               font-weight: 600
+          }
+
+          .hamburger {
+               display: none;
+               font-size: 26px;
+               cursor: pointer
+          }
+
+          @media(max-width:768px) {
+               nav {
+                    display: none;
+                    flex-direction: column;
+                    position: absolute;
+                    top: 60px;
+                    right: 20px;
+                    background: #fff;
+                    padding: 15px;
+                    border-radius: 15px;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, .1)
+               }
+
+               nav.show {
+                    display: flex
+               }
+
+               .hamburger {
+                    display: block
+               }
+          }
+
+          section {
+               padding: 110px 20px
+          }
+
+          .container {
+               max-width: 1200px;
+               margin: auto
+          }
+
+          .hero {
+               background: linear-gradient(135deg, #0ea5e9, #22c55e);
+               color: #fff;
+               padding: 170px 20px 120px;
+               text-align: center
+          }
+
+          .hero h1 {
+               font-size: 56px;
+               font-weight: 800
+          }
+
+          .hero p {
+               font-size: 18px;
+               max-width: 850px;
+               margin: 20px auto
+          }
+
+          h2 {
+               text-align: center;
+               font-size: 40px;
+               font-weight: 700;
+               margin-bottom: 40px
+          }
+
+          h3 {
+               margin-top: 0
+          }
+
+          .grid {
+               display: grid;
+               gap: 30px
+          }
+
+          .grid-3 {
+               grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+          }
+
+          .grid-2 {
+               grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+          }
+
+          .card {
+               background: #fff;
+               padding: 35px;
+               border-radius: 20px;
+               box-shadow: 0 10px 25px rgba(0, 0, 0, .08)
+          }
+
+          .card i {
+               font-size: 36px;
+               color: #0ea5e9;
+               margin-bottom: 15px
+          }
+
+          ul {
+               padding-left: 18px
+          }
+
+          li {
+               margin: 8px 0
+          }
+
+          .btn {
+               display: inline-block;
+               margin-top: 20px;
+               padding: 14px 34px;
+               border-radius: 40px;
+               font-weight: 700;
+               background: #0ea5e9;
+               color: #fff;
+               transition: .3s
+          }
+
+          .btn.secondary {
+               background: #22c55e
+          }
+
+          .btn.outline {
+               background: #fff;
+               color: #0ea5e9;
+               border: 2px solid #0ea5e9
+          }
+
+          .btn:hover {
+               transform: translateY(-3px);
+               box-shadow: 0 10px 25px rgba(0, 0, 0, .2)
+          }
+
+          .needs h4 {
+               margin-bottom: 10px
+          }
+
+          .testimonial {
+               background: #fff;
+               padding: 30px;
+               border-radius: 20px;
+               box-shadow: 0 8px 20px rgba(0, 0, 0, .08)
+          }
+
+          .testimonial p {
+               font-style: italic
+          }
+
+          .testimonial strong {
+               display: block;
+               margin-top: 15px
+          }
+
+          .cta {
+               background: linear-gradient(135deg, #22c55e, #0ea5e9);
+               color: #fff;
+               text-align: center
+          }
+
+          .cta h2 {
+               color: #fff
+          }
+
+          .cta .btn {
+               background: #fff;
+               color: #0ea5e9
+          }
+
+          footer {
+               background: #0f172a;
+               color: #fff;
+               padding: 60px 20px
+          }
+
+          footer a {
+               color: #cbd5f5;
+               display: block;
+               margin: 6px 0
+          }
+
+          footer a:hover {
+               color: #22c55e
+          }
+
+          .footer-grid {
+               display: grid;
+               grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+               gap: 40px
+          }
+
+          .social a {
+               display: inline-block;
+               margin-right: 10px;
+               font-size: 20px
+          }
+     </style>
+</head>
+
+<body>
+
+     <header>
+          <div class="nav">
+               <div class="logo"><img src="LOGO.jpg" alt="LOGO" width="100" height="100">KIGALI YOUTH CONCEPT</div>
+               <nav id="menu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="getinvolved.html">Get Involved</a>
+                    <a href="contact.html">Contact</a>
+               </nav>
+               <div class="hamburger" onclick="toggleMenu()">
+                    <i class="fa-solid fa-bars"></i>
+               </div>
+          </div>
+     </header>
+
+     <section class="hero">
+          <h1>Get Involved</h1>
+          <p>
+               Join us in our mission to empower youth through education and mentorship across Rwanda.
+               Together, we can make a lasting difference in young lives.
+          </p>
+     </section>
+
+     <section>
+          <div class="container">
+               <h2>Ways to Support Our Mission</h2>
+
+               <div class="grid grid-3">
+                    <div class="card">
+                         <i class="fa-solid fa-hand-holding-dollar"></i>
+                         <h3>Make a Donation</h3>
+                         <p>
+                              Your financial support helps us run educational programs, provide mentorship,
+                              and expand our impact across Rwanda.
+                         </p>
+                         <a href="donate.html" class="btn">Donate Now</a>
+                         <a href="donate.html" class="btn outline">Set Up Monthly Giving</a>
+                    </div>
+
+                    <div class="card">
+                         <i class="fa-solid fa-people-group"></i>
+                         <h3>Become a Volunteer</h3>
+                         <p>Share your skills, knowledge, and time to support our programs.</p>
+                         <ul>
+                              <li>Flexible time commitments</li>
+                              <li>Make a direct impact</li>
+                              <li>Training provided</li>
+                         </ul>
+                         <a href="volunteer.html" class="btn secondary">Apply to Volunteer</a>
+                    </div>
+
+                    <div class="card">
+                         <i class="fa-solid fa-handshake"></i>
+                         <h3>Partner With Us</h3>
+                         <p>
+                              Organizations, schools, and businesses can partner with us to expand our reach
+                              and enhance our programs.
+                         </p>
+                         <ul>
+                              <li>Sponsorship opportunities</li>
+                              <li>Joint educational initiatives</li>
+                              <li>In-kind support and resources</li>
+                         </ul>
+                         <a href="partener.html" class="btn">Become a Partner</a>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <section class="needs">
+          <div class="container">
+               <h2>Our Current Needs</h2>
+
+               <div class="grid grid-2">
+                    <div class="card">
+                         <h4>Educational Materials</h4>
+                         <ul>
+                              <li>Books and learning resources</li>
+                              <li>Laptops and computers</li>
+                              <li>Stationery and supplies</li>
+                         </ul>
+                    </div>
+
+                    <div class="card">
+                         <h4>Financial Support</h4>
+                         <ul>
+                              <li>Program funding</li>
+                              <li>Scholarships for students</li>
+                              <li>Staff and operational costs</li>
+                         </ul>
+                    </div>
+
+                    <div class="card">
+                         <h4>Professional Skills</h4>
+                         <ul>
+                              <li>Teaching and mentoring</li>
+                              <li>IT and technical support</li>
+                              <li>Fundraising expertise</li>
+                         </ul>
+                    </div>
+
+                    <div class="card">
+                         <h4>Program Support</h4>
+                         <ul>
+                              <li>Event volunteers</li>
+                              <li>Administrative assistance</li>
+                              <li>Transportation services</li>
+                         </ul>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <section>
+          <div class="container">
+               <h2>Why People Support Us</h2>
+
+               <div class="grid grid-3">
+                    <div class="testimonial">
+                         <p>
+                              "Volunteering with KIGALI YOUTH CONCEPT has been one of the most rewarding experiences of
+                              my
+                              life.
+                              Seeing the direct impact on young people's education makes every hour worthwhile."
+                         </p>
+                         <strong>Jean-Paul K.</strong>
+                         <span>Volunteer since 2021</span>
+                    </div>
+
+                    <div class="testimonial">
+                         <p>
+                              "As a partner organization, we've seen firsthand how effectively KIGALI YOUTH CONCEPT uses
+                              resources
+                              to create meaningful change in the lives of Rwandan youth."
+                         </p>
+                         <strong>Marie C.</strong>
+                         <span>Partner Organization</span>
+                    </div>
+
+                    <div class="testimonial">
+                         <p>
+                              "I donate monthly because I believe in investing in Rwanda's future through education.
+                              The transparency and impact reports keep me confident my contribution matters."
+                         </p>
+                         <strong>Emmanuel R.</strong>
+                         <span>Monthly Donor</span>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <section class="cta">
+          <div class="container">
+               <h2>Ready to Make a Difference?</h2>
+               <p>
+                    Take the first step toward empowering Rwanda's youth.
+                    Whether you donate, volunteer, or partner with us, your support matters.
+               </p>
+               <a href="donate.html" class="btn">Donate Now</a>
+               <a href="contact.html" class="btn outline">Contact Us</a>
+          </div>
+     </section>
+
+     <footer>
+          <div class="container footer-grid">
+               <div>
+                    <h3>KIGALI YOUTH CONCEPT</h3>
+                    <p>Empowering youth through education, mentorship, and community engagement across Rwanda.</p>
+                    <div class="social">
+                         <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                         <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                         <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+               </div>
+
+               <div>
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="getinvolved.html">Get Involved</a>
+                    <a href="contact.html">Contact</a>
+               </div>
+
+               <div>
+                    <h3>Our Programs</h3>
+                    <a href="programs.html"></a>
+                    <a href="programs.html">Green Skills</a>
+                    <a href="programs.html">Entrepreneurship</a>
+                    <a href="partener.html">Health</a>
+                    <a href="programs.html">Technology & AI</a>
+                    <a href="programs.html">Language & Communication Skills</a>
+                    <a href="programs.html">Religious & Values-Based Mentorship</a>
+               </div>
+
+               <div>
+                    <h3>Contact Us</h3>
+                    <p>Gasabo District, Kigali, Rwanda</p>
+                    <p>kigaliyouthconcept@gmail.com</p>
+                    <p>+250 789 763 167</p>
+                    <p>+250 739 103 940</p>
+                    <p>WhatsApp Available</p>
+               </div>
+          </div>
+     </footer>
+
+     <script>
+          function toggleMenu() { document.getElementById('menu').classList.toggle('show') }
+          window.addEventListener('DOMContentLoaded', () => { document.body.classList.add('loaded') })
+     </script>
+
+</body>
+
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <title>Contact Us | DEYOCE RWANDA</title>
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+     <style>
+          * {
+               box-sizing: border-box
+          }
+
+          body {
+               margin: 0;
+               font-family: 'Poppins', sans-serif;
+               background: #f8fafc;
+               color: #0f172a;
+               opacity: 0;
+               transition: opacity 1s ease
+          }
+
+          body.loaded {
+               opacity: 1
+          }
+
+          a {
+               text-decoration: none;
+               color: inherit
+          }
+
+          header {
+               position: fixed;
+               top: 0;
+               width: 100%;
+               background: #fff;
+               box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+               z-index: 1000
+          }
+
+          .nav {
+               max-width: 1200px;
+               margin: auto;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               padding: 15px
+          }
+
+          .logo {
+               font-weight: 800;
+               font-size: 22px;
+               color: #0ea5e9
+          }
+
+          nav a {
+               margin-left: 20px;
+               font-weight: 600
+          }
+
+          .donate {
+               background: #22c55e;
+               color: #fff;
+               padding: 8px 18px;
+               border-radius: 30px
+          }
+
+          .hamburger {
+               display: none;
+               font-size: 26px;
+               cursor: pointer
+          }
+
+          @media(max-width:768px) {
+               nav {
+                    display: none;
+                    flex-direction: column;
+                    position: absolute;
+                    top: 60px;
+                    right: 20px;
+                    background: #fff;
+                    padding: 15px;
+                    border-radius: 15px;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, .1)
+               }
+
+               nav.show {
+                    display: flex
+               }
+
+               .hamburger {
+                    display: block
+               }
+          }
+
+          section {
+               padding: 110px 20px
+          }
+
+          .container {
+               max-width: 1200px;
+               margin: auto
+          }
+
+          .hero {
+               background: linear-gradient(135deg, #0ea5e9, #22c55e);
+               color: #fff;
+               padding: 170px 20px 120px;
+               text-align: center
+          }
+
+          .hero h1 {
+               font-size: 50px;
+               font-weight: 800
+          }
+
+          .hero p {
+               max-width: 800px;
+               margin: 20px auto;
+               font-size: 18px
+          }
+
+          .grid {
+               display: grid;
+               gap: 30px
+          }
+
+          .grid-2 {
+               grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+          }
+
+          .card {
+               background: #fff;
+               padding: 35px;
+               border-radius: 20px;
+               box-shadow: 0 10px 25px rgba(0, 0, 0, .08)
+          }
+
+          input,
+          textarea {
+               width: 100%;
+               padding: 14px;
+               border-radius: 12px;
+               border: 1px solid #cbd5f5;
+               margin-bottom: 15px;
+               font-family: inherit
+          }
+
+          textarea {
+               min-height: 140px
+          }
+
+          .btn {
+               display: inline-block;
+               padding: 14px 36px;
+               border-radius: 40px;
+               font-weight: 700;
+               background: #0ea5e9;
+               color: #fff;
+               border: none;
+               cursor: pointer;
+               transition: .3s
+          }
+
+          .btn.secondary {
+               background: #22c55e
+          }
+
+          .btn.outline {
+               background: #fff;
+               color: #0ea5e9;
+               border: 2px solid #0ea5e9
+          }
+
+          .btn:hover {
+               transform: translateY(-3px);
+               box-shadow: 0 10px 25px rgba(0, 0, 0, .2)
+          }
+
+          .info i {
+               color: #0ea5e9;
+               margin-right: 10px
+          }
+
+          .info p {
+               margin: 10px 0
+          }
+
+          .social a {
+               display: inline-block;
+               margin-right: 12px;
+               font-size: 20px;
+               color: #0ea5e9
+          }
+
+          .social a:hover {
+               color: #22c55e
+          }
+
+          details {
+               background: #fff;
+               padding: 20px;
+               border-radius: 15px;
+               margin-bottom: 15px;
+               box-shadow: 0 6px 18px rgba(0, 0, 0, .08)
+          }
+
+          summary {
+               font-weight: 700;
+               cursor: pointer
+          }
+
+          footer {
+               background: #0f172a;
+               color: #fff;
+               padding: 60px 20px
+          }
+
+          .footer-grid {
+               display: grid;
+               grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+               gap: 40px
+          }
+
+          footer a {
+               color: #cbd5f5;
+               display: block;
+               margin: 6px 0
+          }
+
+          footer a:hover {
+               color: #22c55e
+          }
+
+          .social-footer a {
+               display: inline-block;
+               margin-right: 10px;
+               font-size: 20px
+          }
+     </style>
+</head>
+
+<body>
+
+     <header>
+          <div class="nav">
+               <div class="logo"><img src="LOGO.jpg" alt="LOGO" width="100vh" height="100vh">KIGALI YOUTH CONCEPT</div>
+               <nav id="menu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="get-involved.html">Get Involved</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="donate.html" class="donate">Donate</a>
+               </nav>
+               <div class="hamburger" onclick="toggleMenu()">
+                    <i class="fa-solid fa-bars"></i>
+               </div>
+          </div>
+     </header>
+
+     <section class="hero">
+          <h1>Contact Us</h1>
+          <p>Have questions or want to learn more about our work? Reach out to us and we'll be happy to assist you.</p>
+     </section>
+
+     <section>
+          <div class="container grid grid-2">
+
+               <div class="card">
+                    <h2>Send Us a Message</h2>
+                    <form>
+                         <input type="text" placeholder="Your name" required>
+                         <input type="email" placeholder="Your email" required>
+                         <input type="text" placeholder="Message subject">
+                         <textarea placeholder="Your message"></textarea>
+                         <button class="btn">Send Message</button>
+                    </form>
+               </div>
+
+               <div class="card info">
+                    <h2>Contact Information</h2>
+
+                    <p><i class="fa-solid fa-location-dot"></i><strong>Our Address</strong><br>
+                         Gasabo District<br>Kigali, Rwanda</p>
+
+                    <p><i class="fa-solid fa-envelope"></i><strong>Email Us</strong><br>
+                         kigaliyouthconcept@gmail.com</p>
+
+                    <p><i class="fa-solid fa-phone"></i><strong>Call Us</strong><br>
+                         +250 789 763 167<br>
+                         +250 739 103 940</p>
+
+                    <p><i class="fa-solid fa-clock"></i><strong>Office Hours</strong><br>
+                         Monday - Friday: 8:00 AM - 5:00 PM<br>
+                         Saturday: 9:00 AM - 1:00 PM<br>
+                         Sunday: Closed
+                    </p>
+
+                    <h3>Connect With Us</h3>
+                    <div class="social">
+                         <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                         <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                         <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+               </div>
+
+          </div>
+     </section>
+
+     <section>
+          <div class="container" style="text-align:center">
+               <h2>Want to Support Our Programs?</h2>
+               <p>
+                    Our programs depend on generous contributions from donors and volunteers.
+                    Support us today to help empower Rwanda's youth through education.
+               </p>
+               <a href="donate.html" class="btn">Donate Now</a>
+               <a href="getinvolved.html" class="btn outline">Volunteer With Us</a>
+          </div>
+     </section>
+
+     <section>
+          <div class="container">
+               <h2>Frequently Asked Questions</h2>
+
+               <details>
+                    <summary>What is KYC?</summary>
+                    <p>
+                         KIGALI YOUTH CONCEPT  is DEYOCE RWANDA project  dedicated to addressing youth challenges
+                         through education, resources publications, and community engagement in Rwanda.
+                    </p>
+               </details>
+
+               <details>
+                    <summary>How can I volunteer with KYC?</summary>
+                    <p>
+                         You can volunteer by filling out the form on our Get Involved page,contacting us directly.
+                         Or Filling DEYOCE RWANDA Volunteer registration form at <a href="http://deyocerwanda.org">🌎🌏🌍<span><mark>DEYOCE RWANDA</mark></span></a>
+                    </p>
+               </details>
+
+               <details>
+                    <summary>Does DEYOCE RWANDA work with schools?</summary>
+                    <p>
+                         Yes, we partner with schools across Rwanda to implement our educational programs.
+                    </p>
+               </details>
+
+               <details>
+                    <summary>How can I donate to support your work?</summary>
+                    <p>
+                         You can donate through our website, by bank transfer, or mobile money.
+                    </p>
+               </details>
+
+          </div>
+     </section>
+
+     <footer>
+          <div class="container footer-grid">
+               <div>
+                    <h3>KIGALI YOUTH CONCEPT</h3>
+                    <p>Empowering youth through education, mentorship, and community engagement across Rwanda.</p>
+                    <div class="social-footer">
+                         <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                         <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                         <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+               </div>
+
+               <div>
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="getinvolved.html">Get Involved</a>
+                    <a href="contact.html">Contact</a>
+               </div>
+
+               <div>
+                 <div>
+                    <h3>Our Programs</h3>
+                    <a href="programs.html"></a>
+                    <a href="programs.html">Green Skills</a>
+                    <a href="programs.html">Entrepreneurship</a>
+                    <a href="partener.html">Health</a>
+                    <a href="programs.html">Technology & AI</a>
+                    <a href="programs.html">Language & Communication Skills</a>
+                    <a href="programs.html">Religious & Values-Based Mentorship</a>
+               </div>
+               </div>
+
+               <div>
+                    <h3>Contact Us</h3>
+                    <p>Gasabo District, Kigali, Rwanda</p>
+                    <p>kigaliyouthconcept@gmail.com</p>
+                    <p>+250 789 763 167</p>
+                    <p>+250 739 103 940</p>
+                    <p>Whatsapp</p>
+               </div>
+          </div>
+
+          <div style="text-align:center;margin-top:30px;border-top:1px solid #334155;padding-top:15px">
+               © 2026 KIGALI YOUTH CONCEPT. All rights reserved.
+          </div>
+     </footer>
+
+     <script>
+          function toggleMenu() { document.getElementById('menu').classList.toggle('show') }
+          window.addEventListener('DOMContentLoaded', () => { document.body.classList.add('loaded') })
+     </script>
+
+</body>
+
+</html>

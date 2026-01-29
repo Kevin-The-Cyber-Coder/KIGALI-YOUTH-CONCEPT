@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <title>Programs | Kigali Youth Concept</title>
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+     <style>
+          * {
+               box-sizing: border-box
+          }
+
+          body {
+               margin: 0;
+               font-family: 'Poppins', sans-serif;
+               background: #f9fbff;
+               color: #0f172a;
+               opacity: 0;
+               transition: opacity 1s ease
+          }
+
+          body.loaded {
+               opacity: 1
+          }
+
+          a {
+               text-decoration: none;
+               color: inherit
+          }
+
+          header {
+               position: fixed;
+               top: 0;
+               width: 100%;
+               background: #fff;
+               box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+               z-index: 1000
+          }
+
+          .nav {
+               max-width: 1200px;
+               margin: auto;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               padding: 15px
+          }
+
+          .logo {
+               display: flex;
+               align-items: center;
+               gap: 10px;
+               font-weight: 800;
+               font-size: 22px;
+               color: #0ea5e9
+          }
+
+          .logo i {
+               font-size: 26px
+          }
+
+          nav a {
+               margin-left: 20px;
+               font-weight: 600
+          }
+
+          .hamburger {
+               display: none;
+               font-size: 26px;
+               cursor: pointer
+          }
+
+          @media(max-width:768px) {
+               nav {
+                    display: none;
+                    flex-direction: column;
+                    position: absolute;
+                    top: 60px;
+                    right: 20px;
+                    background: #fff;
+                    padding: 15px;
+                    border-radius: 15px;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, .1)
+               }
+
+               nav.show {
+                    display: flex
+               }
+
+               .hamburger {
+                    display: block
+               }
+          }
+
+          section {
+               padding: 110px 20px
+          }
+
+          .container {
+               max-width: 1200px;
+               margin: auto
+          }
+
+          .hero {
+               background: linear-gradient(135deg, #0ea5e9, #22c55e);
+               color: #fff;
+               padding: 160px 20px 120px;
+               text-align: center
+          }
+
+          .hero h1 {
+               font-size: 56px;
+               font-weight: 800
+          }
+
+          .hero p {
+               font-size: 18px;
+               max-width: 800px;
+               margin: 20px auto 0
+          }
+
+          .grid {
+               display: grid;
+               gap: 30px
+          }
+
+          .grid-2 {
+               grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+          }
+
+          .card {
+               background: #fff;
+               padding: 35px;
+               border-radius: 20px;
+               box-shadow: 0 10px 25px rgba(0, 0, 0, .08)
+          }
+
+          h2 {
+               text-align: center;
+               font-size: 42px;
+               font-weight: 700;
+               margin-bottom: 40px
+          }
+
+          h3 {
+               margin-top: 0
+          }
+
+          .icon-title i {
+               color: #0ea5e9;
+               margin-right: 10px
+          }
+
+          .align-list li {
+               margin: 10px 0
+          }
+
+          .align-list i {
+               color: #22c55e;
+               margin-right: 8px
+          }
+
+          .support {
+               background: linear-gradient(135deg, #22c55e, #0ea5e9);
+               color: #fff;
+               text-align: center
+          }
+
+          .support h2 {
+               color: #fff
+          }
+
+          .support p {
+               max-width: 700px;
+               margin: 15px auto 30px
+          }
+
+          .btn {
+               display: inline-block;
+               padding: 14px 34px;
+               border-radius: 40px;
+               font-weight: 700;
+               background: #fff;
+               color: #0ea5e9;
+               transition: .3s
+          }
+
+          .btn i {
+               margin-right: 8px
+          }
+
+          .btn:hover {
+               transform: translateY(-3px);
+               box-shadow: 0 10px 25px rgba(0, 0, 0, .2)
+          }
+
+          footer {
+               background: #0f172a;
+               color: #fff;
+               padding: 50px 20px
+          }
+
+          footer a {
+               color: #cbd5f5;
+               transition: .2s
+          }
+
+          footer a:hover {
+               color: #22c55e;
+               transform: translateX(4px)
+          }
+     </style>
+</head>
+
+<body>
+
+     <header>
+          <div class="nav">
+               <div class="logo"><i class="LOGO.jpg"><img src="LOGO.jpg" alt="LOGO" width="100vh" height="100vh"></i>KIGALI YOUTH CONCEPT</div>
+               <nav id="menu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="getinvolved.html">Get Involved</a>
+                    <a href="contact.html">Contact</a>
+               </nav>
+               <div class="hamburger" onclick="toggleMenu()">
+                    <i class="fa-solid fa-bars"></i>
+               </div>
+          </div>
+     </header>
+
+     <section class="hero">
+          <h1>Our Programs</h1>
+          <p>Practical, inclusive, and future-oriented programs empowering youth and communities.</p>
+     </section>
+
+     <section>
+          <div class="container">
+               <h2>Programs We Offer</h2>
+
+               <div class="grid grid-2">
+
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-seedling"></i> Green Skills & Sustainability</h3>
+                         <p>Developing competencies for climate-resilient livelihoods and environmental stewardship.</p>
+                         <ul class="align-list">
+                              <li><i class="fa-solid fa-check"></i> Environmental protection & resource management</li>
+                              <li><i class="fa-solid fa-check"></i> Climate-smart agriculture</li>
+                              <li><i class="fa-solid fa-check"></i> Circular economy & waste management</li>
+                              <li><i class="fa-solid fa-check"></i> Green innovation & enterprises</li>
+                         </ul>
+                    </div>
+
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-briefcase"></i> Entrepreneurship & Business
+                              Development</h3>
+                         <p>Strengthening entrepreneurial capacity for inclusive economic growth.</p>
+                         <ul class="align-list">
+                              <li><i class="fa-solid fa-check"></i> Business planning & idea development</li>
+                              <li><i class="fa-solid fa-check"></i> Financial literacy</li>
+                              <li><i class="fa-solid fa-check"></i> Market analysis & innovation</li>
+                              <li><i class="fa-solid fa-check"></i> Ethical leadership & SME management</li>
+                         </ul>
+                    </div>
+
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-heart-pulse"></i> Health & Community Well-being
+                         </h3>
+                         <p>Promoting preventive health practices and resilient communities.</p>
+                         <ul class="align-list">
+                              <li><i class="fa-solid fa-check"></i> Public & community health education</li>
+                              <li><i class="fa-solid fa-check"></i> Occupational health & safety</li>
+                              <li><i class="fa-solid fa-check"></i> Health awareness & behavior change</li>
+                         </ul>
+                    </div>
+
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-language"></i> Language & Communication Skills
+                         </h3>
+                         <p>Enhancing communication for professional and community contexts.</p>
+                         <ul class="align-list">
+                              <li><i class="fa-solid fa-check"></i> Workplace communication</li>
+                              <li><i class="fa-solid fa-check"></i> Academic writing & reporting</li>
+                              <li><i class="fa-solid fa-check"></i> Public speaking & presentations</li>
+                         </ul>
+                    </div>
+
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-microchip"></i> Technology & Digital Skills (AI)
+                         </h3>
+                         <p>Preparing learners for the digital and AI-driven economy.</p>
+                         <ul class="align-list">
+                              <li><i class="fa-solid fa-check"></i> ICT & digital literacy</li>
+                              <li><i class="fa-solid fa-check"></i> AI fundamentals & ethical use</li>
+                              <li><i class="fa-solid fa-check"></i> Automation & emerging technologies</li>
+                         </ul>
+                    </div>
+
+                    <div class="card">
+                         <h3 class="icon-title"><i class="fa-solid fa-hand-holding-heart"></i> Religious & Values-Based
+                              Mentorship</h3>
+                         <p>Promoting ethics, integrity, and responsible leadership.</p>
+                         <ul class="align-list">
+                              <li><i class="fa-solid fa-check"></i> Faith-based mentorship</li>
+                              <li><i class="fa-solid fa-check"></i> Peace-building & social cohesion</li>
+                              <li><i class="fa-solid fa-check"></i> Responsible citizenship</li>
+                         </ul>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+     <section class="support">
+          <div class="container">
+               <h2>Want to Support Our Programs?</h2>
+               <p>
+                    Your support helps us empower youth, strengthen communities,
+                    and build a sustainable future through skills, ethics, and innovation.
+               </p>
+               <a href="donate.html" class="btn">
+                    <i class="fa-solid fa-hand-holding-dollar"></i> DONATE NOW
+               </a>
+          </div>
+     </section>
+
+     <footer>
+          <div class="container grid grid-2">
+               <div>
+                    <h3>Kigali Youth Concept</h3>
+                    <p>Empowering youth through skills, ethics, and innovation.</p>
+                    <p>Gasabo District, Kigali, Rwanda</p>
+                    <p>+250 789 763 167 / +250 739 103 940</p>
+                    <p>kigaliyouthconcept@gmail.com</p>
+               </div>
+               <div>
+                    <h3>Quick Links</h3>
+                    <p>
+                         <a href="index.html">Home</a><br>
+                         <a href="about.html">About</a><br>
+                         <a href="programs.html">Programs</a><br>
+                         <a href="contact.html">Contact us</a><br>
+                         <a href="donate.html">Donate</a>
+                    </p>
+               </div>
+          </div>
+          <div style="text-align:center;margin-top:30px;border-top:1px solid #334155;padding-top:15px">
+               © <span id="year"></span> Kigali Youth Concept. All rights reserved.
+          </div>
+     </footer>
+
+     <script>
+          function toggleMenu() { document.getElementById('menu').classList.toggle('show') }
+          document.getElementById('year').textContent = new Date().getFullYear();
+          window.addEventListener('DOMContentLoaded', () => { document.body.classList.add('loaded') });
+     </script>
+
+</body>
+
+</html>

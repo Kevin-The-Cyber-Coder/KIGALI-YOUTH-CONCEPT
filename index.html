@@ -1,159 +1,682 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>🌱 KYC - Kigali Youth Concept</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <title> Kigali Youth Concept</title>
+  <link icon="icon" href="LOGO.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body{margin:0;font-family:"Times New Roman",serif;background:#fff;color:#0f172a}
-    header{background:#0b5ed7;color:#fff;position:sticky;top:0}
-    nav{display:flex;justify-content:space-between;align-items:center;padding:15px 25px}
-    .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:bold}
-    .logo-box{width:40px;height:40px;background:#22c55e;border-radius:50%}
-    .menu a{margin:0 10px;font-weight:600;color:#fff}
-    .menu a:hover{color:#a7f3d0}
-    .hero{height:90vh;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');background-size:cover;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
-    .btn{padding:12px 22px;border-radius:6px;font-weight:bold;margin:10px;display:inline-block}
-    .primary{background:#22c55e;color:#000}
-    .secondary{background:#0b5ed7;color:#fff}
-    section{padding:60px 25px;max-width:1100px;margin:auto}
-    h2{text-align:center;margin-bottom:40px;color:#0b5ed7}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-    .card{background:#f9fafb;border-radius:10px;padding:25px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
-    .gallery img,video{width:100%;height:220px;object-fit:cover;border-radius:10px}
-    .counter{background:#ecfeff}
-    .counter-box{text-align:center}
-    .counter-box h3{font-size:36px;color:#22c55e}
-    .involve{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1509099836639-18ba1795216d');background-size:cover;color:#fff;text-align:center}
-    input,textarea{width:100%;padding:12px;margin:10px 0;border-radius:6px;border:1px solid #ccc}
-    button{width:100%;padding:12px;background:#22c55e;border:none;font-weight:bold}
-    footer{background:#0b5ed7;color:#fff;padding:40px 20px}
-    .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-    .social i{margin:0 8px;font-size:20px}
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f9fbff;
+      color: #0f172a;
+      opacity: 0;
+      transition: opacity 1s ease
+    }
+
+    body.loaded {
+      opacity: 1
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+      z-index: 1000
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 26px;
+      cursor: pointer
+    }
+
+    @media(max-width:768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background: #fff;
+        padding: 15px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .1)
+      }
+
+      nav.show {
+        display: flex
+      }
+
+      .hamburger {
+        display: block
+      }
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 22px;
+      color: #0ea5e9
+    }
+
+    .logo i {
+      font-size: 26px
+    }
+
+    nav a {
+      margin-left: 20px;
+      font-weight: 600
+    }
+
+    section {
+      padding: 100px 20px
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto
+    }
+
+    .hero {
+      min-height: 80vh;
+      background: url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      position: relative
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .55)
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 650px
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.1
+    }
+
+    .hero h1 span {
+      color: #38bdf8
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin: 20px 0;
+      text-align: center
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .15)
+    }
+
+    .btn.blue {
+      background: #0ea5e9;
+      color: #fff
+    }
+
+    .btn.green {
+      background: #22c55e;
+      color: #fff
+    }
+
+    .btn.outline {
+      background: #fff;
+      color: #0ea5e9;
+      border: 2px solid #0ea5e9
+    }
+
+    .btn.outline:hover {
+      background: #0ea5e9;
+      color: #fff
+    }
+
+    .grid {
+      display: grid;
+      gap: 25px
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .08)
+    }
+
+    .card i {
+      font-size: 30px;
+      color: #0ea5e9;
+      margin-bottom: 10px
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 40px
+    }
+
+    .learn {
+      display: inline-block;
+      margin-top: 15px;
+      color: #0ea5e9;
+      font-weight: 700
+    }
+
+    .learn:hover {
+      color: #22c55e;
+      transform: translateX(3px)
+    }
+
+    .activities video,
+    .activities img {
+      width: 100%;
+      border-radius: 15px
+    }
+
+    .getinvolved {
+      background: #ecfeff;
+      text-align: center
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc
+    }
+
+    form button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 25px;
+      background: #22c55e;
+      color: #fff;
+      font-weight: 700
+    }
+
+    .social {
+      display: flex;
+      gap: 12px;
+      font-size: 22px
+    }
+
+    .soc {
+      color: #0ea5e9;
+      transition: .2s
+    }
+
+    .soc:hover {
+      transform: scale(1.2);
+      color: #22c55e
+    }
+
+    footer {
+               background: #0f172a;
+               color: #fff;
+               text-align: justify;
+               padding: 60px 20px
+          }
+    footer a {
+      color: #cbd5f5;
+      display: flexbox;
+      transition: .2s
+    }
+
+    footer a:hover {
+      color: #22c55e;
+      transform: translateX(4px)
+    }
+
+    .partners {
+      background: #f1f5ff
+    }
+
+    .slider {
+      overflow: hidden
+    }
+
+    .slide-row {
+      display: flex;
+      width: max-content;
+      gap: 40px;
+      animation: scroll 18s linear infinite
+    }
+
+    .slide-row img {
+      height: 60px;
+      filter: grayscale(1);
+      opacity: .8;
+      transition: .2s
+    }
+
+    .slide-row img:hover {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: scale(1.05)
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .newsletter {
+      background: #ecfeff
+    }
+
+    .newsletter-box {
+      max-width: 700px;
+      margin: auto;
+      text-align: center
+    }
+
+    .newsletter input {
+      padding: 14px;
+      border-radius: 25px;
+      border: 1px solid #cbd5e1;
+      width: 60%
+    }
+
+    .newsletter button {
+      padding: 14px 24px;
+      border-radius: 25px;
+      border: none;
+      background: #0ea5e9;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .newsletter button:hover {
+      background: #22c55e
+    }
+
+    /* Impact Section */
+    .impact-section {
+      background: #f0f9ff;
+      padding: 80px 20px;
+      text-align: center
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 40px
+    }
+
+    .impact-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, .08);
+      transition: .3s
+    }
+
+    .impact-card:hover {
+      transform: translateY(-10px)
+    }
+
+    .impact-card i {
+      font-size: 40px;
+      color: #0ea5e9;
+      margin-bottom: 10px
+    }
+
+    .impact-card .count {
+      font-size: 38px;
+      font-weight: 800
+    }
+
+    .impact-card .plus {
+      font-size: 30px;
+      font-weight: 800;
+      color: #22c55e
+    }
+
+    .impact-card h4 {
+      margin: 10px 0 5px
+    }
+
+    .impact-card p {
+      color: #64748b
+    }
   </style>
 </head>
+
 <body>
-
-<header>
-  <nav>
-    <div class="logo">
-      <div class="logo-box"><img src="LOGO.jpg" alt="logo" weight="35vh" height="35vh"></div>
-      KIGALI YOUTH CONCEPT
+  <header>
+    <div class="nav">
+      <div class="logo"><i><img src="LOGO.jpg" alt="LOGO" width="100vh" height="100vh"></i> KIGALI YOUTH CONCEPT
+      </div>
+      <nav id="menu">
+        <a href="#home">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="getinvolved.html">Get Involved</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="active">DONATE</a>
+      </nav>
+      <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
     </div>
-    <div class="menu">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#programs">Programs</a>
-      <a href="#contact">Contact</a>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1>Empowering Youth<br><span>Through Education</span></h1>
+      <p> Kigali Youth Concept is a Kigali-based training, mentorship, and knowledge institution working at national and
+        international levels to promote skills development, ethical leadership, innovation, and sustainable development.
+      </p>
+      <div class="hero-actions">
+        <a href="getinvolved.html" class="btn green">Get Involved</a>
+        <a href="programs.html" class="btn blue">Our Programs</a>
+      </div>
     </div>
-  </nav>
-</header>
+  </section>
 
-<section class="hero" id="home">
-  <div>
-    <h1><i class="fa-solid fa-leaf"></i> KIGALI YOUTH CONCEPT</h1>
-    <p>Kigali Youth Concept is a Kigali-based training, mentorship, and knowledge institution working at national and international levels to promote skills development, ethical leadership, innovation, and sustainable development.</p>
-    <a class="btn primary">Explore</a>
-    <a class="btn secondary">Get Involved</a>
-  </div>
-</section>
-
-<section id="about">
-  <h2>Our Direction</h2>
-  <div class="grid">
-    <div class="card">
-      <h3><i class="fa-solid fa-bullseye"></i> Mission</h3>
-      <p>To provide inclusive and high-quality training in green skills, entrepreneurship, health, language, technology, artificial intelligence, and religious mentorship, while publishing accessible learning resources that support national and global development agendas.</p>
+  <section id="about">
+    <div class="container">
+      <div class="card" style="text-align:center;max-width:900px;margin:auto">
+        <h3>About Us</h3>
+        <p>The Center was established to respond to the increasing demand for market-relevant skills, green economy
+          competencies, health awareness, digital transformation, Books Publications and values-based leadership.</p>
+        <a href="about.html" class="btn blue">Learn More</a>
+      </div>
     </div>
-    <div class="card">
-      <h3><i class="fa-solid fa-eye"></i> Vision</h3>
-      <p>A skilled, innovative, ethical, healthy, and environmentally responsible society contributing to sustainable national and global development.</p>
+  </section>
+
+  <section>
+    <div class="container grid grid-3">
+      <div class="card"><i class="fa-solid fa-bullseye"></i>
+        <h3>Mission</h3>
+        <p>Inclusive training in green skills, entrepreneurship, health, technology, AI, Resources Publications and
+          values-based mentorship.</p>
+      </div>
+      <div class="card"><i class="fa-solid fa-eye"></i>
+        <h3>Vision</h3>
+        <p>A skilled, innovative, ethical,communual and environmentally responsible society.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="gallery">
-  <h2>Our Activities</h2>
-  <div class="grid">
-    <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b">
-    <video controls src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
-    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b">
-    <video controls src="https://www.w3schools.com/html/movie.mp4"></video>
-  </div>
-</section>
-
-<section id="programs">
-  <h2>Programs</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Green Skills</h3>
-      <p>This program develops environmental awareness and practical green skills.  
-      Learners understand climate-smart agriculture, waste management, and natural resource protection.  
-      It supports green innovation and sustainable enterprise development.  
-      Participants gain skills for eco-friendly jobs and community development.</p>
+  <section id="programs">
+    <div class="container">
+      <h2>Our Programs</h2>
+      <p> KIGALI YOUTH CONCEPT offers several programs <br> designed for youth empowerment,community engagement,Green
+        skills <br>
+        and Technology-driven Develpment <style>
+          body {
+            text-align: center;
+          }
+        </style>
+      </p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3><i class="fa-solid fa-leaf"></i> Green Skills & Sustainability</h3>
+          <p>This program develops competencies required for environmentally responsible livelihoods and
+            climate-resilient
+            development.</p><a href="programs.html" class="learn">Learn More</a>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-briefcase"></i> Entrepreneurship & Business Development</h3>
+          <p>This program supports inclusive economic growth by strengthening entrepreneurial and managerial capacity.
+          </p><a href="programs.html" class="learn">Learn More</a>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-heart-pulse"></i>Health & Community Well-being</h3>
+          <p>This program promotes preventive health practices and community resilience.</p><a href="programs.html"
+            class="learn">Learn More</a>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-microchip"></i> Technology & Digital Skills (Including Artificial Intelligence)</h3>
+          <p>This program prepares learners for the digital and AI-driven economy.</p><a href="programs.html"
+            class="learn">Learn More</a>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:25px">
+        <a href="programs.html" class="btn green">View All Projects</a>
+      </div>
     </div>
-    <div class="card">
-      <h3>Entrepreneurship</h3>
-      <p>This program builds business and leadership capacity.  
-      It covers idea development, financial literacy, and market analysis.  
-      Youth learn SME management and ethical entrepreneurship.  
-      Graduates create jobs and improve economic resilience.</p>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact" class="impact-section">
+    <div class="container">
+      <h2>Our Impact</h2>
+      <div class="impact-grid">
+        <div class="impact-card" data-target="200"><i class="fa-solid fa-user-graduate"></i><span
+            class="count">0</span><span class="plus">+</span>
+          <h4>Youth Trained</h4>
+          <p>Skills for jobs,Community approach,Public Speaking and leadership</p>
+        </div>
+        <div class="impact-card" data-target="167"><i class="fa-solid fa-people-group"></i><span
+            class="count">0</span><span class="plus">+</span>
+          <h4>Communities Reached</h4>
+          <p>Inclusive development,Back to school initiatives and no more homeless programs</p>
+        </div>
+        <div class="impact-card" data-target="300"><i class="fa-solid fa-book-open-reader"></i><span
+            class="count">0</span><span class="plus">+</span>
+          <h4>Programs Delivered</h4>
+          <p>Learning for impact,Growing Talents and Boosting Innovations</p>
+        </div>
+        <div class="impact-card" data-target="15"><i class="fa-solid fa-handshake"></i><span class="count">0</span><span
+            class="plus">+</span>
+          <h4>Partners</h4>
+          <p>Strong collaboration with both GOs and NGOs for Better Future Rwanda</p>
+        </div>
+        <div class="impact-card" data-target="40"><i class="fa-solid fa-person-chalkboard"></i><span
+            class="count">0</span><span class="plus">+</span>
+          <h4>Trainers</h4>
+          <p>Quality mentorship and Aiding young generatin to meet quality behaviours required in life</p>
+        </div>
+        <div class="impact-card" data-target="80"><i class="fa-solid fa-hands-helping"></i><span
+            class="count">0</span><span class="plus">+</span>
+          <h4>Volunteers</h4>
+          <p>Community service,Youth Training,Youth mobilisation,Enrollment centers and Sport and Entertainment
+            workshops</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="counter">
-  <h2>Our Impact</h2>
-  <div class="grid">
-    <div class="counter-box"><h3 id="c1">0+</h3><p>Youth Trained</p></div>
-    <div class="counter-box"><h3 id="c2">0+</h3><p>Communities Reached</p></div>
-    <div class="counter-box"><h3 id="c3">0+</h3><p>Programs Delivered</p></div>
-    <div class="counter-box"><h3 id="c4">0+</h3><p>Partners</p></div>
-  </div>
-</section>
+  <section class="activities">
+    <div class="container">
+      <h2>Our Activities</h2>
+      <div class="grid grid-3">
+        <img src="LOGO.jpg">
+        <img src="LOGO.jpg">
+        <img src="LOGO.jpg">
+        <img src="LOGO.jpg">
+        <img src="LOGO.jpg">
+        <img src="LOGO.jpg">
+        <img src="LOGO.jpg">
+        <img src="LOGO.jpg">
 
-<section id="contact">
-  <h2>Contact Us</h2>
-  <div class="card">
-    <form>
-      <input type="text" placeholder="Your Name">
-      <input type="email" placeholder="Your Email">
-      <textarea rows="5" placeholder="Your Message"></textarea>
-      <button>Send</button>
-    </form>
-    <p>📍 Gasabo District, Kigali, Rwanda  
-    📧 deyocerwanda@gmail.com  
-    📞 +250 789 763 167 / +250 739 103 940</p>
-    <div class="social">
-      <i class="fab fa-facebook"></i>
-      <i class="fab fa-instagram"></i>
-      <i class="fab fa-twitter"></i>
-      <i class="fab fa-whatsapp"></i>
+
+      </div>
+      <div style="text-align:center;margin-top:25px">
+        <a href="https://youtube.com/DEYOCE RWANDA" target="_blank" class="btn blue">View more on YouTube</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="footer-grid">
-    <div><h3>KIGALI YOUTH CONCEPT</h3><p>Training Minds, Inspiring Values.</p></div>
-    <div><h4>Quick Links</h4>Home<br>About<br>Programs<br>Contact</div>
-    <div><h4>Programs</h4>Green Skills<br>Entrepreneurship<br>Health<br>Technology</div>
-    <div><h4>Contact</h4>Gasabo District, Kigali<br>deyocerwanda@gmail.com</div>
-  </div>
-</footer>
+  <section id="getinvolved" class="getinvolved">
+    <div class="container">
+      <h2><a href="getinvolved.html">Get Involved</a></h2>
+      <a href="donate.html" class="btn green"><i class="fa-solid fa-hand-holding-heart"></i> Donate</a>
+      <a href="volunteer.html" class="btn blue"><i class="fa-solid fa-people-carry-box"></i> Volunteer</a>
+      <a href="partener.html" class="btn outline"><i class="fa-solid fa-handshake"></i> Partner</a>
+    </div>
+  </section>
 
-<script>
-function animate(id,target){
-  let i=0;
-  let t=setInterval(()=>{
-    i++;
-    document.getElementById(id).innerText=i+"+";
-    if(i>=target)clearInterval(t);
-  },20);
-}
-window.onload=()=>{
-  animate("c1",200);animate("c2",167);animate("c3",300);animate("c4",15);
-}
-</script>
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <form>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Email">
+            <textarea placeholder="Message"></textarea>
+            <button>Send Message</button>
+          </form>
+        </div>
+        <div class="card">
+          <p><i class="fa-solid fa-location-dot"></i> Gasabo District, Kigali, Rwanda</p>
+          <p><i class="fa-solid fa-envelope"></i> kigaliyouthconcept@gmail.com</p>
+          <p><i class="fa-solid fa-phone"></i> +250 789 763 167 / +250 739 103 940</p>
+          <p class="social">
+            <a href="http://facebook.com/Deyoce Rwanda" class="soc"><i class="fab fa-facebook"></i></a>
+            <a href="http://instagram.com/@deyocerwanda" class="soc"><i class="fab fa-instagram"></i></a>
+            <a href="http://twitter.com/DEYOCE RWANDA" class="soc"><i class="fab fa-x-twitter"></i></a>
+            <a href="http://Whatsapp.com/+250 789 763 167" class="soc"><i class="fab fa-whatsapp"></i></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="container">
+      <h2>Our Partners</h2>
+      <div class="slider">
+        <div class="slide-row">
+          <img src="LOGO.jpg" width="150vh" height="200vh">
+          <img src="LOGO.jpg" width="150vh" height="200vh">
+          <img src="LOGO.jpg" width="150vh" height="200vh">
+          <img src="LOGO.jpg" width="150vh" height="200vh">
+          <img src="LOGO.jpg" width="150vh" height="200vh">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-box">
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>Get updates about programs, opportunities, and impact.</p>
+        <form onsubmit="event.preventDefault();alert('Subscribed!')">
+          <input type="email" required placeholder="Enter your email">
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container grid grid-3">
+      <div>
+        <h3>Kigali Youth Concept</h3>
+        <p>Empowering youth through skills, ethics, and innovation.</p>
+        <p>Gasabo District, Kigali, Rwanda</p>
+        <p>+250 789 763 167 / +250 739 103 940</p>
+        <p>kigaliyouthconcept@gmail.com</p>
+      </div>
+      <div>
+        <h3>Our Programs</h3>
+        <p><a href="programs.html">Green Skills</a><br><a href="programs.html">Entrepreneurship</a><br><a
+            href="programs.html">Health</a><br><a href="programs.html">Technology & AI</a></p><p><a href="programs.html">Language & Communication Skills</a><br>    <p><a href="programs.html">Religious & Values-Based Mentorship</a><br>
+        
+    
+
+
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="#home">Home</a><br><a href="programs.html">Programs</a><br><a href="#getinvolved">Get
+            Involved</a><br><a href="donate.html">Donate</a><br><a href="contact.html">Contact</a></p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:30px;border-top:1px solid #334155;padding-top:15px">
+      © <span id="year"></span> Kigali Youth Concept. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() { document.getElementById('menu').classList.toggle('show') }
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const cards = document.querySelectorAll('.impact-card');
+    const runCounters = () => { cards.forEach(card => { const target = +card.dataset.target; const el = card.querySelector('.count'); let cur = 0; const step = Math.ceil(target / 60); const t = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(t) } el.textContent = cur }, 25); }); };
+    const obs = new IntersectionObserver(e => { if (e[0].isIntersecting) { runCounters(); obs.disconnect(); } });
+    obs.observe(document.querySelector('#impact'));
+
+    window.addEventListener('DOMContentLoaded', () => { document.body.classList.add('loaded') });
+  </script>
 </body>
+
 </html>
